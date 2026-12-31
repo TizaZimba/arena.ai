@@ -216,9 +216,8 @@
           </select></label>
       </div>
       <p class="small muted" style="margin:8px 0 0">Default bag = 50 kg. <strong>Confirm the kg on the Nutri bag you buy</strong> —
-        every “expected bags” number scales with it. Planning curve (cumulative feed per chick placed):
-        0.18 / 0.60 / 1.45 / 2.45 / 3.65 / 4.95 kg at Weeks 1–6 on the Ross Objectives basis — confirm
-        against the current Nutri/Ross tech sheet for your exact feed programme.</p>
+        every “expected bags” number scales with it. PRIMARY curve: <strong>Nutri 3-phase programme</strong> (Starter D0–18 = 0.80 kg/bird, Grower D19–28 = 1.20 kg, Finisher D29–market = 1.50–2.00 kg;
+        weekly values interpolated). For 500 birds @50 kg: <strong>8 + 12 + 15 = 35 bags</strong> (40 high-end). See docs/nutri-ross-local-programme.md.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
         <button class="btn secondary" id="ms-print" type="button">⎙ Print master sheets</button>
         <span class="small muted" style="align-self:center">Weeks 1–4 “actual bags” below are pre-filled from your last batch sheet (#2 / #6 / #11 / #21) — overwrite with the new batch as you go.</span>
@@ -227,9 +226,8 @@
 
     <div class="card" style="margin-bottom:14px">
       <h3>Ross feeder &amp; drinker numbers for your flock size</h3>
-      <p class="small muted">Aviagen Ross Pocket Guide allowances (2025 brooding / 2018–20 post-brooding),
-        calculated for your placed number. Ross figures are <strong>minimums</strong> — the working target is
-        Ross + a 20–40% buffer (e.g. 11–12 pans, not the 7-pan minimum). Full table &amp; over-population
+      <p class="small muted">PRIMARY: Ross Breeders Zambia × Nutri Feeds local guideline (per 100 birds: 3 trays, 3 fonts, 3 bells, 3 tubular feeders),
+        calculated for your placed number, with Aviagen global minimums as cross-check (pans/nipples). Local counts are generous by design — no buffer needed beyond them. Full table &amp; over-population
         verdict: <a href="docs/feeder-drinker-numbers.md">docs/feeder-drinker-numbers.md</a></p>
       <div id="ms-equipment"></div>
       <div class="add-grid no-print" style="margin-top:12px">
@@ -239,6 +237,7 @@
             <option value="tube">Tube feeders (38 cm)</option>
             <option value="trough">Linear troughs (total metres)</option>
             <option value="bell">Big bell drinkers</option>
+            <option value="font">Water fonts (4lt/10lt)</option>
             <option value="nipple">Nipple drinkers (total nipples)</option>
             <option value="tray">Brooding trays (Day 1–7)</option>
           </select></label>

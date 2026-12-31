@@ -164,18 +164,21 @@ window.ROSS_STANDARD = [
 ];
 
 /* ---- Master clean sheets: 6-week programme + feed budget ----
-   Planning curve basis: Ross Broiler Performance Objectives (weights/cum. mortality
-   as printed in the pamphlet in the doc). cumFeedPerBirdKg = cumulative feed per chick
-   PLACED to that week end (mixed-flock planning curve — confirm against the current
-   Nutri/Ross tech sheet for your exact programme). Total expected bags for a batch =
-   placed x cumFeedPerBirdKg / bagKg. The user selects/confirms bagKg (50 kg default). */
+   PRIMARY curve: Nutri Feeds 3-phase programme (Ross Breeders Zambia/Nutri guideline,
+   May 2026): Starter D0-18 = 0.80 kg/bird, Grower D19-28 = 1.20 kg/bird,
+   Finisher D29-market = 1.50 kg/bird (low end; 2.00 high end). Weekly values below are
+   interpolated inside those phase totals (D7 ~0.18, D14 ~0.50, D21 ~1.05, D28 = 2.00
+   exactly at Grower end, D35 ~2.75, D42/market ~3.50 low-end). Ross breed-standard
+   weights/mortality (window.ROSS_STANDARD) remain the biological reference only.
+   Expected bags = placed x cumFeedPerBirdKg / bagKg (50 kg default; table: 500 birds =
+   8 Starter + 12 Grower + 15 Finisher = 35 bags low-end, 40 high-end). */
 window.FEED_CURVE = [
   { week: 1, endDay: 7,  cumFeedPerBirdKg: 0.18, feedPhase: "Starter",        dailyIntakeEndG: "~20–25 g/bird/day by Day 7" },
-  { week: 2, endDay: 14, cumFeedPerBirdKg: 0.60, feedPhase: "Starter",        dailyIntakeEndG: "~55–70 g/bird/day by Day 14" },
-  { week: 3, endDay: 21, cumFeedPerBirdKg: 1.45, feedPhase: "Grower (from ~D15)", dailyIntakeEndG: "~105–125 g/bird/day by Day 21" },
-  { week: 4, endDay: 28, cumFeedPerBirdKg: 2.45, feedPhase: "Grower → Finisher (~D28)", dailyIntakeEndG: "~140–160 g/bird/day by Day 28" },
-  { week: 5, endDay: 35, cumFeedPerBirdKg: 3.65, feedPhase: "Finisher",       dailyIntakeEndG: "~175–190 g/bird/day by Day 35" },
-  { week: 6, endDay: 42, cumFeedPerBirdKg: 4.95, feedPhase: "Finisher",       dailyIntakeEndG: "~185–200 g/bird/day by Day 42" },
+  { week: 2, endDay: 14, cumFeedPerBirdKg: 0.50, feedPhase: "Starter (to D18)", dailyIntakeEndG: "~50–65 g/bird/day by Day 14" },
+  { week: 3, endDay: 21, cumFeedPerBirdKg: 1.05, feedPhase: "Starter→Grower (D19)", dailyIntakeEndG: "~85–110 g/bird/day by Day 21" },
+  { week: 4, endDay: 28, cumFeedPerBirdKg: 2.00, feedPhase: "Grower ends D28", dailyIntakeEndG: "~110–135 g/bird/day by Day 28" },
+  { week: 5, endDay: 35, cumFeedPerBirdKg: 2.75, feedPhase: "Finisher (from D29)", dailyIntakeEndG: "~120–150 g/bird/day by Day 35" },
+  { week: 6, endDay: 42, cumFeedPerBirdKg: 3.50, feedPhase: "Finisher to market (low end; high end 4.00)", dailyIntakeEndG: "~130–160 g/bird/day near market" },
 ];
 
 /* Actual cumulative feed units ("#") recorded on the last batch's sheet at each week end.
@@ -187,12 +190,12 @@ window.MASTER_WEEKS = [
     week: 1, days: "Days 1–7", title: "Brooding week — comfort, crop fill, first weigh",
     rows: [
       ["Target at week end", "Avg ~213 g (Ross std) · cumulative mortality std 1% · chicks spread evenly, quiet, eating/drinking, crops full at night"],
-      ["Temperature (at chick level)", "Ross Handbook: 30 °C whole-house / 32 °C at brooder edge at placement (measure where chicks are, not brooder core), floor 28–30 °C, RH 60–70% → ~28 °C Days 4–7. Behaviour overrides: huddled/loud = cold; panting/wall-spread = hot (your “chicks cry” lesson)"],
+      ["Temperature (local Ross/Nutri table, 60–70% RH)", "Day 1: 32 °C → D3 31 °C → D5 30 °C → D7 29 °C (even days interpolate). Brazier brooding ±30 birds/m². Behaviour overrides: huddled/loud = cold; panting/wall-spread = hot (your “chicks cry” lesson)"],
       ["House & space", "Pre-heat 24–48 h before placement; clean/disinfect per 5-step pamphlet routine; dry litter. Cardboard ring, 1½ windows Days 1–5 → widen to 2 windows Day 5 (your proven layout)"],
       ["Feed (Nutri Starter)", "Trays on paper Day 1–3 → trough feeder at chick height. Tap feeders/drinkers to attract birds. Expected cum. intake ~0.18 kg/bird by Day 7"],
       ["Water & drinkers", "Small drinkers at ground/chick height Day 1, raised daily — your Week 1 “drinker height increase strategy”. Lukewarm, clean water always; check flow every visit"],
-      ["Lighting", "Ross: 23L:1D Days 0–3, step dark up over 2–3 days to 4 hrs continuous by Day 7 (do NOT keep Day-1 hours all week — your 28/11/26 lesson). Curtain the rest. Clock: docs/feeding-schedule-timewise.md §6"],
-      ["Health", "Stress Pack in water Days 1–3 (placement), then clean plain water. No vaccine this week in your programme. Record every death + comment (came dead / huddled …)"],
+      ["Lighting", "Local Ross programme: 23L:1D Days 0–7. Dark block is introduced from Day 8 (below) — do not hold 23 hrs beyond Week 1 (your 28/11/26 lesson). Clock: docs/feeding-schedule-timewise.md §6"],
+      ["Health", "Ross chicks: hatchery Day-0 Vectormune/Vitabron/Transmune (check hatchery card). Stress Pack Days 1–3, then clean plain water. Record every death + comment"],
       ["Daily checks", "AM + PM minimum: sound/behaviour, crops, water, feeder height, litter moisture, brazier fire watch — never overpack the brazier (your 25/11/26 burned-chick lesson). Weigh a sample at Day 7"],
     ],
   },
@@ -200,12 +203,12 @@ window.MASTER_WEEKS = [
     week: 2, days: "Days 8–14", title: "Expansion & first vaccinations",
     rows: [
       ["Target at week end", "Avg ~533 g · cumulative mortality std 1.5%"],
-      ["Temperature", "~28 °C → ~26 °C by Day 14 (Ross chick-level steps) as behaviour allows; fresh air without draught at chick level from Day 1 (ventilation = ascites prevention, pamphlet p.14)"],
+      ["Temperature", "Local table: D9 28 °C → D11 26 °C → D13 24 °C (interpolate; ~25 °C by D14). Fresh air without draught at chick level (ventilation = ascites prevention, pamphlet p.14)"],
       ["House & space", "Keep widening in steps toward 3 windows next week; spread feeders/drinkers so no corner is over-crowded. Count equipment now: feed/drinker space is competition control (your 13/12/26 injury lesson)"],
-      ["Feed (Nutri Starter)", "Trough at chick height, raised with the birds. Expected cum. intake ~0.60 kg/bird by Day 14 (~55–70 g/bird/day at week end). Never leave feeders empty in the morning"],
+      ["Feed (Nutri Starter to Day 18)", "Trough/tubular at chick height, raised daily. Expected cum. intake ~0.50 kg/bird by Day 14, reaching Nutri 0.80 kg/bird at Day 18 — switch to Grower only once birds have eaten ~800 g. Never leave feeders empty in the morning"],
       ["Water & drinkers", "Small drinkers raised to chick height (your “increased height” step); plan extra drinkers before you need them"],
-      ["Lighting", "Build the daily dark period up this week (your chart had 14 hrs by Days 7–10 and a stated “turn off at” time) — one clean, uninterrupted rest every night"],
-      ["Health", "Gumboro ~Day 10–11 and Newcastle ~Day 14 (your chart/sheet). Drinking-water vaccine routine: cool hours, enough drinkers, stop water treatment 24 h before, withdraw water 1–2 h, stabiliser/skimmed milk, birds drink within 1–2 h, tongue-score check (pamphlet p.19). Stress Pack day before/after"],
+      ["Lighting", "Local programme Days 8–21: 18–20 hrs light (4–6 hrs dark). Introduce the dark block from Day 8 over 2–3 days, one clean uninterrupted rest nightly"],
+      ["Health", "Local Ross programme: Day 10 Gumboro (drinking water; 500 birds ≈ 7.5 L, drink in 2 hrs) and Day 12 Newcastle+IB (drinking water/spray; 500 ≈ 9 L in 1 hr) — combined 10–12 day window, ONE product per disease. Withdraw water 1–2 hrs, no chlorine/council water, vaccine store 2–8 °C. Applies when chicks had hatchery Day-0 programme — confirm card/vet"],
       ["Daily checks", "Morning count + mortality comment every day — your Day-10 lesson (“brooding mismanagement at high numbers”) is decided this week. Sample-weigh Day 14"],
     ],
   },
@@ -213,12 +216,12 @@ window.MASTER_WEEKS = [
     week: 3, days: "Days 15–21", title: "Grower transition — hanging feeders, big drinkers",
     rows: [
       ["Target at week end", "Avg ~1012 g · cumulative mortality std 2%"],
-      ["Temperature", "~30 °C at transition (Day 15) stepping down toward ~24 °C by Day 21; increase ventilation as birds produce heat/moisture"],
+      ["Temperature", "Local table ends D15 at 23 °C — thereafter room temperature by behaviour/ventilation, stepping toward ~21 °C basis; increase ventilation as birds produce heat/moisture"],
       ["House & space", "3 windows in use (your 02/12/26 note). House heading for full occupation next week — no bird should be short of feeder/drinker access now"],
-      ["Feed (Nutri Grower from ~Day 15)", "Change phase by AGE/day, not by which bag happens to open. Hanging feeders at chick height (your chart). Expected cum. intake ~1.45 kg/bird by Day 21"],
-      ["Water & drinkers", "Big drinkers from ~Day 15, kept at chick height and rising (your chart). Water intake ≈ 1.8–2× feed weight — a drinker problem shows up as a feed problem within a day"],
-      ["Lighting", "18L:6D standing dark block (Ross after Day 7; sample on 04:30 → off 22:30). One stated off-time, held and recorded"],
-      ["Health", "Gumboro repeat ~Day 18, Newcastle ~Day 21 (your programme), Stress Pack around each. Newcastle “booster” only as vet/tech advises — flag the question, don't auto-add bags/feed days"],
+      ["Feed (Nutri Grower from Day 19)", "Starter ends at ~800 g/bird eaten (~Day 18); blend to Grower pellets over 2–3 days. Expected cum. intake ~1.05 kg/bird by Day 21 (0.80 Starter + ~0.25 Grower), reaching 2.00 kg by Day 28"],
+      ["Water & drinkers", "Local counts: bell drinkers 3 per 100 birds from Day 5 (=15 for 500), tubular feeders 3 per 100 from Day 5 (=15). Big drinkers at chick height, rising. Water ≈1.8–2× feed — a drinker problem shows up as a feed problem within a day"],
+      ["Lighting", "Local Days 8–21: 18–20 hrs light (sample on 04:30 → off 22:30 = 18L:6D). One stated off-time, held and recorded"],
+      ["Health", "No routine repeats in the local hatchery programme after Day 12 — confirm with Tech Service/vet (your last batch repeated Gumboro D18/Newcastle D21/Booster D22 on farm). Stress Pack around any on-farm vaccination"],
       ["Daily checks + feed budget check", "FIRST feed-budget checkpoint: cumulative bags vs curve. Sample-weigh Day 21. If bags ≥ expected but weight <90% of std → conversion problem (heat/health/brooding damage), NOT a cue to simply pour more feed — see Diagnosis in the master sheet doc"],
     ],
   },
@@ -228,9 +231,9 @@ window.MASTER_WEEKS = [
       ["Target at week end", "Avg ~1616 g · cumulative mortality std 2.5%"],
       ["Temperature", "Step down to ~21 °C room temperature by ~Day 28 (your chart). In hot weather, ventilation/air movement matters more than the number — panting = act now"],
       ["House & space", "All space occupied (your 10/12/26 note). Watch stocking density and litter moisture as biomass peaks"],
-      ["Feed (Grower → Finisher ~Day 28)", "Hanging feeders at chick height. Expected cum. intake ~2.45 kg/bird by Day 28 (~140–160 g/bird/day). Top up before bedtime AND first thing — empty morning feeders = fights/injuries (your 13/12/26 lesson)"],
+      ["Feed (Grower ends Day 28 → Finisher Day 29)", "Grower phase total 1.20 kg/bird (cum. 2.00 kg at Day 28). Blend to Finisher from Day 29. Top up before bedtime AND first thing (04:30) — empty morning feeders = fights/injuries (your 13/12/26 lesson)"],
       ["Water & drinkers", "Big drinkers at chick height, rising. In heat, cool clean water available early; check drinkers at midday heat"],
-      ["Lighting", "18L:6D standing dark block (on 04:30 → off 22:30 sample). Protect the dark rest; cool-hours intake happens at the 04:30 + 16:00 top-ups"],
+      ["Lighting", "Local ramp: Day 22 = 21L:3D, Day 23 = 22L:2D, Day 24–market = 23L:1D (sample on 04:30: off 01:30 → 02:30 → 03:30). Cool-hours intake at the 04:30 + 16:00 top-ups"],
       ["Health", "Vit./“Boosting” in water after vaccine/heat stress per label (your chart’s Boosting column from Day 22). Record heat-related deaths specifically — last batch Days 25–26"],
       ["Daily checks", "04:30 morning top-up option in heat (your lesson) OR full feeders at bedtime. Sample-weigh Day 28 + full feed-budget reconciliation: bags opened vs bags curve"],
     ],
@@ -238,12 +241,12 @@ window.MASTER_WEEKS = [
   {
     week: 5, days: "Days 29–35", title: "Finisher — conversion decides profit",
     rows: [
-      ["Target at week end", "Avg ~2296 g (Ross std / pamphlet) · cumulative mortality std 3% — if your market target is lighter (e.g. ~2.2 kg), plan to sell/assess here, not automatically feed to Week 6"],
+      ["Target at week end", "Ross biological std ~2296 g (reference only — Nutri programme targets a lighter market bird) · cumulative mortality std 3%. Assess sell-vs-continue against YOUR buyer weight"],
       ["Temperature", "21 °C room temp / ventilation-managed. Heat spikes now cost the most: intake drops by day, birds bunch at drinkers, FCR worsens"],
       ["House & space", "Full house. Litter management + ventilation keep ammonia/dust down (ascites/respiratory protection, p.14). No new birds mixed in (multi-age risk, p.20)"],
-      ["Feed (Nutri Finisher)", "Expected cum. intake ~3.65 kg/bird by Day 35 (~175–190 g/bird/day). Feeder space/height checked twice daily — competition now directly cuts uniformity"],
+      ["Feed (Nutri Finisher from Day 29)", "Finisher allowance 1.50 kg/bird (low) to 2.00 kg (high) to market. Expected cum. ~2.75 kg/bird (low-end curve) by Day 35. Feeder space/height twice daily — competition cuts uniformity"],
       ["Water & drinkers", "Big drinkers, height/flow checked AM + midday + PM in heat"],
-      ["Lighting", "18L:6D standing dark block (on 04:30 → off 22:30). Last 3 days before catching: 23L:1D, then feed off 8–12 hrs before processing (incl. catching/transport)"],
+      ["Lighting", "Local Day 24–market: 23L:1D. Feed off 8–12 hrs before processing incl. catching/transport (work backwards from processor time)"],
       ["Health", "No routine new medication in the clean programme; vitamins/boosting only for a stated reason (post-vaccine, heat). Any mortality spike → vet/tech, record pattern"],
       ["Daily checks + decision point", "Sample-weigh Day 35. DECISION: is the flock on curve to sell at your target weight/age? Extra bags only buy weight if FCR and health say the birds can convert — calculate implied FCR in the feed budget before extending the cycle"],
     ],
@@ -251,9 +254,9 @@ window.MASTER_WEEKS = [
   {
     week: 6, days: "Days 36–42", title: "Market week — weigh, cost it, close the batch cleanly",
     rows: [
-      ["Target at week end", "Avg ~2998 g Ross std at Day 42 (pamphlet) · cumulative mortality std 3.5%. Budget total for 500 placed ≈ 4.95 kg/bird ≈ 2,475 kg ≈ 50 × 50 kg bags (99 × 25 kg) — at YOUR target weight/age this scales (see Feed Budget)"],
+      ["Target at week end", "Nutri budget total for 500 placed: Starter 8 + Grower 12 + Finisher 15 = **35 × 50 kg bags (3.5 kg/bird, low-end finisher)**; high-end finisher (2.00 kg/bird) = 40 bags. Ross 2998 g std is a biological reference, NOT the Nutri commercial target — judge overuse by phase bags (8/12/15–20), not by chasing 3 kg"],
       ["Temperature/air", "Ventilation-managed ~21 °C basis; avoid heat spikes and stale air alike"],
-      ["Feed (Finisher)", "~185–200 g/bird/day at week end on the planning curve. Final-week feed is the most expensive way to buy weight if FCR has already blown out — weigh first, then decide days vs sell date with the buyer"],
+      ["Feed (Finisher)", "Finish on the phase allowance (1.50–2.00 kg/bird total Finisher). Final-week feed is the most expensive weight if FCR has blown out — weigh first, then decide sell date with the buyer. Record Finisher bags vs 15 (max 20) allowance"],
       ["Water", "Unlimited clean cool water to catching; withdraw feed per buyer/processor instruction only"],
       ["Batch close-out", "Record: final birds, final avg weight (sample weigh), total bags by phase (Starter/Grower/Finisher), total mortality %, implied FCR = total feed kg ÷ live biomass kg sold approx. Clean out fully (5 steps), disinfect, rest house/farm 2–3 weeks before next batch (pamphlet p.20–21)"],
       ["Daily checks", "Twice-daily feeder/drinker/bird check to the end; handle catching-weak birds first; record shrink/market outcome against the budget"],
@@ -265,8 +268,8 @@ window.MASTER_WEEKS = [
 /* Timewise feeding schedule (Ross-aligned, open-sided). Full version: docs/feeding-schedule-timewise.md */
 window.FEEDING_TIMETABLE = [
   { band: "Placement day → Day 3 (brooding)", rows: [
-    ["24 h before", "House cleaned/disinfected, litter down, stabilise chick-level temp (30 °C whole-house / 32 °C brooder edge), floor 28–30 °C, RH 60–70%; feeders flooded, drinkers flushed"],
-    ["2 h before arrival", "Trays/paper loaded ~40 g/bird (20 kg for 500), 5+ trays (1/100 chicks), supplementary drinkers low & full, lights bright over brooding area"],
+    ["24 h before", "House cleaned/disinfected, litter down, stabilise brooding temp to LOCAL Ross/Nutri table (Day 1: 32 °C, 60–70% RH), clean air in; feeders flooded, drinkers flushed"],
+    ["2 h before arrival", "Trays/paper loaded ~40 g/bird (20 kg for 500), 15 chick trays (local 3/100), water fonts (3/100) low & full, lights bright"],
     ["Hour 0–2", "Place on paper, settle 1–2 hrs undisturbed with feed + water"],
     ["+2 hrs", "Crop check (~100 chicks): ≥75% soft/full. Full+hard = no water found; empty = no feed found — fix access now"],
     ["+4 / +8 / +12–16 hrs", "Top up trays/paper small & often (never empty); +8 hrs crop >80%; height = chick back; tap trays/drinkers"],
@@ -275,10 +278,10 @@ window.FEEDING_TIMETABLE = [
   ]},
   { band: "Days 4–7 (to main feeders)", rows: [
     ["04:30 / 07:00 / 10:00 / 13:00 / 16:00 / 18:30 / 21:30", "Top-up rounds (small, fresh, never empty); heights, water, mortality record each round"],
-    ["Dark block", "Step up nightly: 2 hrs (D4) → 3 hrs (D5) → 4 hrs continuous by D6–7 (Ross)"],
+    ["Dark block", "Local programme: 23L:1D through Day 7 — dark block (4–6 hrs) starts Day 8 (next band)"],
     ["Day 6–7", "All birds on main feeders/drinkers; remove paper/trays as transfer completes"],
   ]},
-  { band: "Days 8–42 — standing daily clock (sample: on 04:30, off 22:30)", rows: [
+  { band: "Days 8–42 — standing daily clock (local light programme; sample on 04:30)", rows: [
     ["04:30 top-up #1 ★", "Fill EVERY feeder before the dawn rush (anti-fight move — your 13/12 lesson, scheduled); tap feeders; water + dead-bird round"],
     ["05:00–05:30", "Dawn rush on full feeders — watch spread; a queue at any pan = add a feeder point there"],
     ["07:00", "Even levels? Feeder height = breast level; drinker height/flow; record"],
@@ -288,12 +291,12 @@ window.FEEDING_TIMETABLE = [
     ["16:00 top-up #2", "Fresh feed into cool evening intake window; even levels; tap feeders"],
     ["18:30", "Dusk top-up; heights; record bags opened today by phase + mortality/comments"],
     ["21:30 bedtime fill", "All feeders full before dark"],
-    ["22:30–04:30", "Continuous dark block (6 hrs = 18L:6D, Ross after Day 7)"],
+    ["Dark block by age (local)", "Days 8–21: 18–20L (4–6 hrs dark; sample off 22:30 = 18L:6D) · Day 22: 21L:3D · Day 23: 22L:2D · Day 24–market: 23L:1D"],
     ["Weekly (D7/14/21/28/35/42)", "Sample-weigh 30–50 birds at the 04:30 round; reconcile cumulative bags vs curve (budget table above)"],
   ]},
   { band: "Phase changes & catching", rows: [
-    ["Starter→Grower (~D10–14*) & Grower→Finisher (~D25–28*)", "Blend over 2–3 days at morning top-up (75/25 → 50/50 → new). *Ross ages; follow Nutri programme if it differs — phase by age/weight target, not bag opening. Record bags by phase"],
-    ["Last 3 days pre-catching", "23L:1D at 5–10 lux (Ross pre-processing)"],
+    ["Nutri phases: Starter D0–18 (800 g/bird) → Grower D19–28 (1,200 g) → Finisher D29–market (1,500–2,000 g)", "Switch Starter→Grower only after ~800 g/bird eaten; blend over 2–3 days at morning top-up. Record bags BY PHASE vs Nutri table (500 birds: 8 / 12 / 15–20 bags @50 kg)"],
+    ["Day 24–market lighting", "Local programme already at 23L:1D from Day 24 — keep it to catching (no extra step needed)"],
     ["Feed withdrawal", "Feed off 8–12 hrs before processing INCLUDING catching + transport + holding — work backwards from processor time. Water until catching per processor instruction"],
   ]},
 ];

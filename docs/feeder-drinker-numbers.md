@@ -9,6 +9,25 @@ recommended space* — running 20–40% above the minimum is the working target,
 
 ---
 
+## 0. LOCAL MANUAL FIRST (Ross Breeders Zambia × Nutri, May 2026)
+
+The local guideline's equipment table is **per 100 birds** and is the governing count
+for a manual font/tray/tube house like yours — it is much more generous than the
+Aviagen global minimums in §1 below:
+
+| Local equipment (per 100 birds) | For 500 |
+|---|---:|
+| Chick trays (Days 0–7) — 3/100 | **15 trays** |
+| Water fonts 4 lt → 10 lt (Days 0–7) — 3/100 | **15 fonts** |
+| 10 lt fonts (Day 7+) — 3/100 | **15 fonts** |
+| Bell drinkers (Day 5+) — 3/100 | **15 bells** |
+| Tubular feeders (Day 5+) — 3/100 | **15 tubes** |
+
+So “over-populating” relative to the global minimum (5 trays / 4 bells / 7 tubes)
+is, on the local manual, simply *correct*. Use §1's global pan/nipple ratios only
+if you move to automatic pan or nipple-line systems. Stocking: brazier brooding
+±30 birds/m² (±35 electric/gas), post-brooding ±10/m² (500 birds = ≥50 m²).
+
 ## 1. The Ross table, calculated for 500 birds
 
 ### Brooding (placement → ~Day 7, on the main system by Day 6–7)

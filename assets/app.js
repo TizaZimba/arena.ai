@@ -359,15 +359,16 @@
   function rossEquipmentRows(placed) {
     function ceilDiv(a, b) { return Math.ceil(a / b); }
     return [
-      ["Brooding feed trays", "1 per 100 chicks", ceilDiv(placed, 100)],
-      ["Brooding bell drinkers", "8 per 1,000 (125/drkr)", ceilDiv(placed, 125)],
-      ["Brooding mini-drinkers", "12 per 1,000", ceilDiv(placed * 12, 1000)],
-      ["Pan feeders — min (young, 80/pan)", "45–80 birds/pan", ceilDiv(placed, 80)],
-      ["Pan feeders — finisher (45/pan)", "45 birds/pan", ceilDiv(placed, 45)],
-      ["Tube feeders 38 cm", "70 birds/tube", ceilDiv(placed, 70)],
-      ["Trough accessible edge", "2.5 cm/bird", (placed * 2.5 / 100).toFixed(1) + " m"],
-      ["Bell drinkers post-brooding", "8 per 1,000", ceilDiv(placed * 8, 1000)],
-      ["Nipples brooding → heavy", "12 → 9 birds/nipple", ceilDiv(placed, 12) + " → " + ceilDiv(placed, 9)],
+      ["LOCAL: Chick trays (D0–7)", "3 per 100 birds", placed * 3 / 100],
+      ["LOCAL: Water fonts 4lt→10lt", "3 per 100 birds", placed * 3 / 100],
+      ["LOCAL: Bell drinkers (D5+)", "3 per 100 birds", placed * 3 / 100],
+      ["LOCAL: Tubular feeders (D5+)", "3 per 100 birds", placed * 3 / 100],
+      ["Global cross-check: brooding trays", "1 per 100 chicks", ceilDiv(placed, 100)],
+      ["Global: pan feeders finisher", "45 birds/pan", ceilDiv(placed, 45)],
+      ["Global: pan feeders minimum", "80 birds/pan (young)", ceilDiv(placed, 80)],
+      ["Global: tube feeders 38 cm", "70 birds/tube", ceilDiv(placed, 70)],
+      ["Global: bell minimum", "8 per 1,000 (125/drkr)", ceilDiv(placed * 8, 1000)],
+      ["Global: nipples → heavy", "12 → 9 birds/nipple", ceilDiv(placed, 12) + " → " + ceilDiv(placed, 9)],
     ];
   }
   function renderEquipment() {
@@ -398,17 +399,18 @@
       else { verdict = "🔴 Below Ross minimum — expect morning fights/injuries and uneven intake. Add pans before the next batch (target " + Math.ceil(placed/45) + " pans)."; cls = "color:#b3261e"; }
     } else if (kind === "tube") {
       per = (placed / have).toFixed(0); label = "birds per tube";
-      if (placed / have <= 70) { verdict = "🟢 Within Ross (≤70/tube)." + ((placed/have) <= 55 ? " Buffer territory." : " At minimum — a spare tube or two is cheap insurance."); }
-      else { verdict = "🔴 Below Ross minimum (>70/tube). Target " + Math.ceil(placed/70) + " tubes minimum."; cls = "color:#b3261e"; }
+      if (placed / have <= 34) { verdict = "🟢 Meets LOCAL Ross/Nutri guideline (3 tubes/100 birds ≈ 33 birds/tube)."; }
+      else if (placed / have <= 70) { verdict = "🟡 Meets Aviagen global minimum (≤70/tube) but below the local 3-per-100 guideline — add tubes toward " + Math.ceil(placed/33) + " for the full local count."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below Ross minimum (>70/tube). Target " + Math.ceil(placed/70) + " tubes minimum (local guideline " + Math.ceil(placed/33) + ")."; cls = "color:#b3261e"; }
     } else if (kind === "trough") {
       per = (have * 100 / placed).toFixed(1); label = "cm of trough edge per bird";
       if (have * 100 / placed >= 2.5) { verdict = "🟢 Meets Ross-equivalent 2.5 cm/bird (" + (placed*2.5/100).toFixed(1) + " m for this flock)."; }
       else { verdict = "🔴 Below 2.5 cm/bird — dominant birds will guard trough space. Target " + (placed*2.5/100).toFixed(1) + " m total trough edge, spread out."; cls = "color:#b3261e"; }
-    } else if (kind === "bell") {
-      per = (placed / have).toFixed(0); label = "birds per bell drinker";
-      if (placed / have <= 100) { verdict = "🟢 Ross + buffer (≤100/bell vs 125 max)."; }
-      else if (placed / have <= 125) { verdict = "🟡 At Ross minimum (125/bell) — one more bell buys a buffer for hot days."; cls = "color:#9a5b00"; }
-      else { verdict = "🔴 Below Ross minimum (>125/bell). Target " + Math.ceil(placed/125) + " bells minimum, 5–6 working target."; cls = "color:#b3261e"; }
+    } else if (kind === "bell" || kind === "font") {
+      per = (placed / have).toFixed(0); label = kind === "font" ? "birds per water font" : "birds per bell drinker";
+      if (placed / have <= 34) { verdict = "🟢 Meets LOCAL Ross/Nutri guideline (3 per 100 birds ≈ 33 birds/unit)."; }
+      else if (placed / have <= 125) { verdict = "🟡 Meets Aviagen global minimum (≤125/bell) but below the local 3-per-100 guideline — add units toward " + Math.ceil(placed/33) + " for the full local count (hot-day buffer)."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below Ross minimum (>125/unit). Target " + Math.ceil(placed/125) + " units minimum (local guideline " + Math.ceil(placed/33) + ")."; cls = "color:#b3261e"; }
     } else if (kind === "nipple") {
       per = (placed / have).toFixed(1); label = "birds per nipple";
       if (placed / have <= 9) { verdict = "🟢 At/below Ross heavy-bird allowance (9/nipple)."; }
@@ -416,8 +418,9 @@
       else { verdict = "🔴 Below Ross minimum (>12/nipple). Target " + Math.ceil(placed/12) + " minimum, " + Math.ceil(placed/9) + " for heavy birds."; cls = "color:#b3261e"; }
     } else if (kind === "tray") {
       per = (have * 100 / placed).toFixed(0); label = "trays per 100 chicks";
-      if (placed / have <= 100) { verdict = "🟢 Meets Ross brooding (1 tray/100 chicks)."; }
-      else { verdict = "🔴 Below Ross brooding minimum — chicks queue at trays in the first days, crop fill suffers. Target " + Math.ceil(placed/100) + " trays + paper cover."; cls = "color:#b3261e"; }
+      if (placed / have <= 34) { verdict = "🟢 Meets LOCAL Ross/Nutri brooding guideline (3 trays/100 chicks)."; }
+      else if (placed / have <= 100) { verdict = "🟡 Meets Aviagen global minimum (1 tray/100) but below local 3/100 — chicks queue less with the full local count; crop fill is the check."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below brooding minimum — chicks queue at trays, crop fill suffers. Target " + Math.ceil(placed/100) + " trays minimum (local " + Math.ceil(placed/33) + ") + paper cover."; cls = "color:#b3261e"; }
     }
     out.innerHTML = '<div class="notice small" style="' + cls + '"><strong>Your count: ' + per + " " + label + ".</strong> " + verdict + "</div>";
   }
@@ -490,7 +493,7 @@
       });
     });
 
-    var totalBagsTarget = (placed * 4.95 / bagKg);
+    var totalBagsTarget = (placed * 3.5 / bagKg);
     var diag = "";
     if (latestActual) {
       var pct = latestActual.expBags ? (latestActual.variance / latestActual.expBags) * 100 : 0;
@@ -499,10 +502,12 @@
         (latestActual.variance > 0 ? "+" : "") + latestActual.variance.toFixed(1) + " bags, " +
         (pct > 0 ? "+" : "") + pct.toFixed(0) + "%) at a " + bagKg + " kg bag size.</li>";
     }
-    diag += "<li><strong>Whole-cycle budget to the Ross Week-6 curve:</strong> " + placed + " placed × 4.95 kg/bird ≈ " +
-      Math.round(placed * 4.95).toLocaleString() + " kg ≈ <strong>" + totalBagsTarget.toFixed(0) + " × " + bagKg +
-      " kg bags</strong>. At a lighter market target (e.g. ~2.3 kg at Day 35) budget ≈ " +
-      (placed * 3.65 / bagKg).toFixed(0) + " bags — selling lighter on time beats feeding to a heavier target the market didn't pay for.</li>";
+    diag += "<li><strong>Whole-cycle Nutri budget (local Ross/Nutri programme):</strong> Starter " +
+      (placed * 0.8 / bagKg).toFixed(0) + " + Grower " + (placed * 1.2 / bagKg).toFixed(0) + " + Finisher " +
+      (placed * 1.5 / bagKg).toFixed(0) + "–" + (placed * 2.0 / bagKg).toFixed(0) + " = <strong>" +
+      totalBagsTarget.toFixed(0) + "–" + (placed * 4.0 / bagKg).toFixed(0) + " × " + bagKg +
+      " kg bags</strong> for " + placed + " placed (500 birds @50 kg: 8 + 12 + 15 = 35 bags, high-end finisher 40). " +
+      "Judge overuse BY PHASE against those phase bags — your last batch tracked 8 Starter + 12 Grower to Day 28, so check the Finisher count and target weight first.</li>";
     diag += "<li><strong>Bag-size sanity check:</strong> total <em>kilograms</em> don't change when the pack size does — only the bag count does. " +
       "Halving the bag size doubles the expected bag count. If your recorded “#” units look far below the kg curve, confirm whether “#” means a full " +
       bagKg + " kg bag before concluding anything about over/under-use.</li>";

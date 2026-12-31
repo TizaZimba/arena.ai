@@ -44,26 +44,21 @@ Ross/Nutri technical service's current edition prevails over any number here.
    of the day (before 11 am and after 4 pm)”* — Aviagen open-sided guide. Midday is
    for water, ventilation and rest, not for stirring birds up to eat.
 
-5. **Lighting drives feeding.** Ross: **23 hrs light : 1 hr dark for the first
-   7 days** (gradually reaching 4–6 hrs dark by Day 7), then a **continuous dark
-   block of 4–6 hrs** daily. Changes over 2–3 days. Less than 4 hrs dark distorts
-   feeding/drinking behaviour (open-sided guide). Your last batch's mistake —
-   *“same light time from day 1” (28/11/26)* — is fixed by stepping the dark block in.
+5. **Lighting drives feeding (local Ross/Nutri programme).** **23L:1D Days 0–7 →
+   18–20L Days 8–21 (4–6 hr dark block) → 21L Day 22 → 22L Day 23 → 23L:1D Day 24–market.**
+   Your last batch's mistake — *“same light time from day 1” (28/11/26)* — is fixed by
+   introducing the dark block from Day 8 and ramping light up for finisher intake.
 
-6. **Feed phases by age (Ross framework, Nutri products):**
-   Starter **0–10 days** (may extend to ~14 only if Day-10/14 weights are behind) →
-   Grower **11–25 days** → Finisher **after 25 days**, transitions blended over
-   2–3 days, not swapped bag-for-bag. Your last batch (Grower ~D15, Finisher ~D28)
-   was close; the clean version tightens Starter to the weight target.
-   *(Follow the Nutri bag programme if it differs — record which you used.)*
+6. **Feed phases (Nutri local programme governs):**
+   Starter Crumbs **Day 0–18 (800 g/bird total)** → Grower Pellets **Day 19–28 (1,200 g)**
+   → Finisher Pellets **Day 29–market (1,500–2,000 g)**, transitions blended over 2–3 days
+   and Starter→Grower only after ~800 g/bird eaten. *(Ross Breeders Zambia × Nutri guideline,
+   May 2026 — `docs/nutri-ross-local-programme.md`.)*
 
-7. **Temperature at chick level (Ross Handbook 2025):** whole-house brooding
-   **30 °C at placement**, spot brooding **32 °C at the brooder edge**,
-   floor 28–30 °C, RH 60–70%, house stabilised ≥24 h before arrival.
-   Your chart's “35 °C” was the brooder core — measure where the *chicks* are,
-   step down by behaviour (~28 °C D4–7, ~26 °C D8–14, ~24 °C D15–21,
-   ~22 °C D22–28, ~20–21 °C thereafter). Behaviour (your “chicks cry” lesson)
-   overrides any single number.
+7. **Temperature at chick level (local Ross/Nutri table, 60–70% RH):**
+   **Day 1: 32 °C · D3: 31 °C · D5: 30 °C · D7: 29 °C · D9: 28 °C · D11: 26 °C · D13: 24 °C · D15: 23 °C**,
+   then room temperature by behaviour/ventilation. (Aviagen global whole-house figures are
+   cooler — follow the local brazier-brooding table for your house; behaviour overrides any number.)
 
 8. **Water clock:** clean water 24 hrs, 15–21 °C ideal; monitor the
    **feed : water ratio daily** (~1.8–2 : 1 by weight at 21 °C, rising in heat).
@@ -93,8 +88,8 @@ Ross/Nutri technical service's current edition prevails over any number here.
 
 | Clock (relative) | Do this |
 |---|---|
-| **24 h before** | House cleaned/disinfected, litter down, brooders on, ventilation minimum running. Stabilise chick-level temp (30 °C whole-house / 32 °C brooder edge), floor 28–30 °C, RH 60–70% |
-| **2 h before arrival** | Feeders flooded, trays/paper loaded ~40 g/bird (**500 × 40 g = 20 kg** spread on paper + 5+ trays), supplementary drinkers filled low, main drinkers flushed, water 18–21 °C. Lights on bright (30–40 lux over brooding area) |
+| **24 h before** | House cleaned/disinfected, litter down, brooders on, ventilation minimum running. Stabilise brooding temp to the LOCAL table (Day 1: 32 °C; D3 31 · D5 30 · D7 29 °C), RH 60–70%, clean air in |
+| **2 h before arrival** | Feeders flooded, trays/paper loaded ~40 g/bird (**500 × 40 g = 20 kg** spread on paper + **15 chick trays** (local 3/100)), water fonts (3/100) filled low, main drinkers flushed, water 18–21 °C. Lights on bright (30–40 lux over brooding area) |
 | **Arrival (Hour 0)** | Place chicks on the paper quickly. Leave **1–2 hrs undisturbed** with feed + water |
 | **+2 hrs** | **Crop check** (sample ~100 chicks across the brooding area): target **≥75% crops soft, warm, full**. Tactile: full+hard = feed but no water found; empty = didn't find feed — fix light/trays/drinker height now, not tomorrow |
 | **+4 hrs** | Top up trays/paper in small amounts; adjust temperature by behaviour (spread evenly + quiet = right) |
@@ -104,7 +99,7 @@ Ross/Nutri technical service's current edition prevails over any number here.
 | **+24 hrs (Day 1 end)** | **Crop fill >95%** (below 90% = mortality + weight-spread problems later). Record Day-1 count, came-dead, first feed kg used |
 | **Days 2–3** | Top up **every 2–3 hrs through the light period**, small fresh amounts, feeders/paper never empty. Water flush/check each round. Expand ring gradually from Day 3. Lighting 23L:1D |
 
-## 4. Daily clock — Days 4–7 (still brooding, stepping down light)
+## 4. Daily clock — Days 4–7 (still brooding, 23L:1D continues)
 
 | Time | Action |
 |---|---|
@@ -114,13 +109,13 @@ Ross/Nutri technical service's current edition prevails over any number here.
 | 13:00 | Top-up + water flush if warm; ventilation check |
 | 16:00 | Top-up (pre-cool-hours feed push) |
 | 18:30 | Top-up, height adjust, record day's feed kg + mortality |
-| 21:30 | Final top-up before dark steps in |
-| Dark block | Growing nightly: 2 hrs (D4) → 3 hrs (D5) → **4 hrs by D6–7**, one continuous block |
+| 21:30 | Final top-up (23L:1D continues through Day 7 — one dark hour only) |
+| Dark block | **None yet** — local programme introduces 4–6 hrs dark from Day 8 (§6) |
 | Day 6–7 | Birds fully on main feeders/drinkers; supplementary trays/paper removed as birds transfer (paper out by end of Day 4 if it hasn't disintegrated and coccidiosis vaccine was used — per Handbook) |
 
 ## 5. Daily clock — Days 8–42 (grower/finisher; the standing timetable)
 
-Sample clock assumes lights-on **04:30**, dark block starting **22:30** (§6).
+Sample clock assumes lights-on **04:30**; dark-block start by age per §6 (22:30 in Days 8–21 sample).
 In hot weather keep the same skeleton — the 11:00–16:00 window becomes water/ventilation only.
 
 | Time | Feeding-clock action |
@@ -134,41 +129,43 @@ In hot weather keep the same skeleton — the 11:00–16:00 window becomes water
 | **16:00 — top-up #2** | Fresh feed into the cool evening — biggest voluntary intake window; tap feeders, even levels |
 | 18:30 | Dusk top-up; height check; record bags opened today (by phase) + mortality + comments |
 | 21:30 | **Bedtime fill** — all feeders full before dark |
-| 22:30 | Lights off → continuous dark block (6 hrs to 04:30 in this sample) |
+| Dark block | By age per §6: Days 8–21 off ~22:30 (18L:6D sample) → Day 22 off 01:30 → Day 23 off 02:30 → Day 24+ off 03:30 (23L:1D) |
 | Weekly (same morning, e.g. Day 7/14/21/28/35/42) | Sample-weigh 30–50 birds **before** the 04:30 top-up feed rush confuses it (weigh at 04:30 round), reconcile bags vs curve in the Master Sheets budget |
 
 **How much per top-up?** Offer against the day's expected intake, split roughly
 **40% morning (04:30 + 07:00) / 30% mid-morning clear-refill / 30% evening (16:00–21:30)**
 in cool weather; in heat shift weight to **04:30–11:00 and after 16:00** (Ross open-sided guidance).
 Expected daily intake for 500 birds (planning curve, §1 of master sheets):
-Week 1 ~13 kg/day avg rising · Week 2 ~30 kg/day · Week 3 ~61 kg/day ·
-Week 4 ~71 kg/day · Week 5 ~86 kg/day · Week 6 ~93 kg/day.
+Week 1 ~13 kg/day avg rising · Week 2 ~23 kg/day · Week 3 ~38 kg/day ·
+Week 4 ~68 kg/day (Grower peak) · Week 5 ~54 kg/day · Week 6 ~54 kg/day (low-end Finisher curve).
 Never heap pans (waste + sorting) — refill to a level, even layer, every time.
 
 ## 6. Lighting clock that drives the feeding clock (Ross-aligned)
 
 | Age | Light programme | Sample clock (adapt to your curtains/lamps) |
 |---|---|---|
-| Days 0–3 | **23L : 1D**, bright over brooding area (30–40 lux) | Dark 02:00–03:00 only, brief checks |
-| Days 4–7 | Step dark up over 2–3 days to **4 hrs continuous** | Dark e.g. 00:30–04:30 by Day 7 |
-| Days 8–28 | **18L : 6D** (Ross: 4–6 hr dark block beneficial after Day 7) | On 04:30 → off 22:30 (= 6 hr dark, matches your 04:30 wake-up) |
-| Days 29–catching | Keep 18L:6D; in peak heat the 04:30-on / pre-11:00 + post-16:00 feeds do the work | On 04:30 → off 22:30 |
-| **Last 3 days before catching** | **23L : 1D** at 5–10 lux (Ross Pocket Guide pre-processing) | One dark hour only, so birds feed/water up to withdrawal |
+| Days 0–7 | **23L : 1D**, bright over brooding area | Dark 02:00–03:00 only, brief checks |
+| Days 8–21 | **18–20L : 4–6D** (local programme) | On 04:30 → off 22:30 (= 18L:6D sample; or off 00:30 = 20L:4D) |
+| Day 22 | **21L : 3D** | On 04:30 → off 01:30 |
+| Day 23 | **22L : 2D** | On 04:30 → off 02:30 |
+| Day 24–market | **23L : 1D** | On 04:30 → off 03:30 (1 hr dark) — birds feed/water up to withdrawal |
 | **Feed withdrawal** | **Feed off 8–12 hrs before processing** — the clock *includes* catching + transport + holding, so work backwards from the truck/processor time, not from catching alone. Water stays available until catching per processor instruction | e.g. processing 14:00 → feed off by 02:00–06:00 that morning |
 
-*Your last batch ran 16 hrs (off 22:00) → 18 hrs (off midnight) → 20 hrs (off 02:00).
-The Ross-aligned version above keeps one stable dark block and only relaxes it in the
-final 3 days — simpler to run, kinder on ascites/leg health, and it makes the
-04:30 top-up the fixed anchor of every morning.*
+*Your last batch ran 16 hrs (off 22:00) → 18 hrs (off midnight) → 20 hrs (off 02:00) —
+the local programme above is the cleaned version of that instinct: dark block Days 8–21,
+then light stepped up from Day 22, with the 04:30 top-up as the fixed morning anchor.
+Brochure notes: let night fall occur before implementing in the cold season; implement
+after midnight in summer — confirm switch times with Tech Service for your curtains.*
 
-## 7. Phase-change days (Starter→Grower ~D10–14, Grower→Finisher ~D25–28)
+## 7. Phase-change days (Nutri: Starter→Grower Day 19, Grower→Finisher Day 29)
 
 - Blend over **2–3 days**: e.g. 75/25 → 50/50 → 25/75 → new feed, at the morning top-up.
 - Never change phase, vaccine and a heat spike on the same day if you can avoid it.
 - Record bags opened **by phase** (Starter/Grower/Finisher columns) — the budget in the
   Master Sheets tab is by phase, so a phase-timing slip shows up immediately.
-- If Day-10/14 weights are behind std, Ross allows extending Starter toward Day 14 —
-  decide from the weigh-in, not from habit, and note it.
+- Starter→Grower only after ~800 g/bird eaten (Nutri rule): if intake lags, hold Starter
+  a few days past Day 18 on weigh-in evidence, note it, and blend — don't switch on the
+  calendar into mechanical lag. Phase budget (500 @50 kg): Starter 8 · Grower 12 · Finisher 15–20 bags.
 
 ## 8. What to record at each top-up (30 seconds, saves the batch)
 
