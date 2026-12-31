@@ -336,7 +336,7 @@
     var def = {
       placed: 500, bagKg: 50, target: "2998",
       actualBags: JSON.parse(JSON.stringify(window.ACTUAL_UNITS_SEED || {})),
-      actualWeight: {},
+      actualWeight: {}, eqKind: "pan", eqHave: "",
     };
     try {
       var raw = localStorage.getItem(MS_KEY);
@@ -347,15 +347,85 @@
         def.target = p.target || def.target;
         if (p.actualBags) def.actualBags = p.actualBags;
         if (p.actualWeight) def.actualWeight = p.actualWeight;
+        if (p.eqKind) def.eqKind = p.eqKind;
+        if (p.eqHave !== undefined) def.eqHave = p.eqHave;
       }
     } catch (e) {}
     return def;
   })();
   function saveMs() { try { localStorage.setItem(MS_KEY, JSON.stringify(msState)); } catch (e) {} }
 
+
+  function rossEquipmentRows(placed) {
+    function ceilDiv(a, b) { return Math.ceil(a / b); }
+    return [
+      ["Brooding feed trays", "1 per 100 chicks", ceilDiv(placed, 100)],
+      ["Brooding bell drinkers", "8 per 1,000 (125/drkr)", ceilDiv(placed, 125)],
+      ["Brooding mini-drinkers", "12 per 1,000", ceilDiv(placed * 12, 1000)],
+      ["Pan feeders — min (young, 80/pan)", "45–80 birds/pan", ceilDiv(placed, 80)],
+      ["Pan feeders — finisher (45/pan)", "45 birds/pan", ceilDiv(placed, 45)],
+      ["Tube feeders 38 cm", "70 birds/tube", ceilDiv(placed, 70)],
+      ["Trough accessible edge", "2.5 cm/bird", (placed * 2.5 / 100).toFixed(1) + " m"],
+      ["Bell drinkers post-brooding", "8 per 1,000", ceilDiv(placed * 8, 1000)],
+      ["Nipples brooding → heavy", "12 → 9 birds/nipple", ceilDiv(placed, 12) + " → " + ceilDiv(placed, 9)],
+    ];
+  }
+  function renderEquipment() {
+    var el = document.getElementById("ms-equipment");
+    if (!el) return;
+    var placed = Number(msState.placed) || 500;
+    var rows = rossEquipmentRows(placed).map(function (r) {
+      return "<tr><td>" + esc(r[0]) + "</td><td>" + esc(r[1]) + "</td><td class='num'><strong>" + esc(r[2]) + "</strong></td></tr>";
+    }).join("");
+    el.innerHTML = '<div class="table-scroll" style="box-shadow:none;border:0"><table><thead><tr><th>Equipment (Ross)</th><th>Allowance</th><th class="num">For ' + placed + ' birds</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+    var out = document.getElementById("ms-eq-out");
+    var kind = msState.eqKind || "pan";
+    var have = msState.eqHave;
+    var kSel = document.getElementById("ms-eq-kind"), hInp = document.getElementById("ms-eq-have");
+    if (kSel) kSel.value = kind;
+    if (hInp && document.activeElement !== hInp) hInp.value = have === "" || have == null ? "" : have;
+    if (!out) return;
+    if (have === "" || have == null || Number(have) <= 0) {
+      out.innerHTML = '<div class="notice blue small">Enter how many you have (e.g. pans) and I\'ll mark it against Ross: below minimum / at minimum / Ross + buffer.</div>';
+      return;
+    }
+    have = Number(have);
+    var label = "", per = "", verdict = "", cls = "";
+    if (kind === "pan") {
+      per = (placed / have).toFixed(0); label = "birds per pan";
+      if (placed / have <= 50) { verdict = "🟢 Ross + buffer — competition controlled even at finisher weights."; }
+      else if (placed / have <= 80) { verdict = "🟡 At Ross minimum — fine for young birds, overcrowded pans as they pass ~2.5 kg. Add pans to reach ~45–50 birds/pan."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below Ross minimum — expect morning fights/injuries and uneven intake. Add pans before the next batch (target " + Math.ceil(placed/45) + " pans)."; cls = "color:#b3261e"; }
+    } else if (kind === "tube") {
+      per = (placed / have).toFixed(0); label = "birds per tube";
+      if (placed / have <= 70) { verdict = "🟢 Within Ross (≤70/tube)." + ((placed/have) <= 55 ? " Buffer territory." : " At minimum — a spare tube or two is cheap insurance."); }
+      else { verdict = "🔴 Below Ross minimum (>70/tube). Target " + Math.ceil(placed/70) + " tubes minimum."; cls = "color:#b3261e"; }
+    } else if (kind === "trough") {
+      per = (have * 100 / placed).toFixed(1); label = "cm of trough edge per bird";
+      if (have * 100 / placed >= 2.5) { verdict = "🟢 Meets Ross-equivalent 2.5 cm/bird (" + (placed*2.5/100).toFixed(1) + " m for this flock)."; }
+      else { verdict = "🔴 Below 2.5 cm/bird — dominant birds will guard trough space. Target " + (placed*2.5/100).toFixed(1) + " m total trough edge, spread out."; cls = "color:#b3261e"; }
+    } else if (kind === "bell") {
+      per = (placed / have).toFixed(0); label = "birds per bell drinker";
+      if (placed / have <= 100) { verdict = "🟢 Ross + buffer (≤100/bell vs 125 max)."; }
+      else if (placed / have <= 125) { verdict = "🟡 At Ross minimum (125/bell) — one more bell buys a buffer for hot days."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below Ross minimum (>125/bell). Target " + Math.ceil(placed/125) + " bells minimum, 5–6 working target."; cls = "color:#b3261e"; }
+    } else if (kind === "nipple") {
+      per = (placed / have).toFixed(1); label = "birds per nipple";
+      if (placed / have <= 9) { verdict = "🟢 At/below Ross heavy-bird allowance (9/nipple)."; }
+      else if (placed / have <= 12) { verdict = "🟡 OK under 3 kg (12/nipple) but over allowance for heavy birds — plan +n" + "ipples or accept late-batch queues."; cls = "color:#9a5b00"; }
+      else { verdict = "🔴 Below Ross minimum (>12/nipple). Target " + Math.ceil(placed/12) + " minimum, " + Math.ceil(placed/9) + " for heavy birds."; cls = "color:#b3261e"; }
+    } else if (kind === "tray") {
+      per = (have * 100 / placed).toFixed(0); label = "trays per 100 chicks";
+      if (placed / have <= 100) { verdict = "🟢 Meets Ross brooding (1 tray/100 chicks)."; }
+      else { verdict = "🔴 Below Ross brooding minimum — chicks queue at trays in the first days, crop fill suffers. Target " + Math.ceil(placed/100) + " trays + paper cover."; cls = "color:#b3261e"; }
+    }
+    out.innerHTML = '<div class="notice small" style="' + cls + '"><strong>Your count: ' + per + " " + label + ".</strong> " + verdict + "</div>";
+  }
+
   function renderMaster() {
     var budgetEl = document.getElementById("ms-budget");
     if (!budgetEl) return;
+    renderEquipment();
     var placed = Number(msState.placed) || 500;
     var bagKg = Number(msState.bagKg) || 50;
     var rows = "";
@@ -479,6 +549,10 @@
       saveMs(); renderMaster();
     }
     [placed, bag, tgt].forEach(function (el) { if (el) el.addEventListener("change", upd); });
+    var eqK = document.getElementById("ms-eq-kind");
+    var eqH = document.getElementById("ms-eq-have");
+    if (eqK) eqK.addEventListener("change", function () { msState.eqKind = eqK.value; saveMs(); renderEquipment(); });
+    if (eqH) eqH.addEventListener("change", function () { msState.eqHave = eqH.value.trim() === "" ? "" : Number(eqH.value); saveMs(); renderEquipment(); });
     var pr = document.getElementById("ms-print");
     if (pr) pr.addEventListener("click", function () {
       document.querySelectorAll("section.view").forEach(function (v) { v.classList.add("print-active"); });

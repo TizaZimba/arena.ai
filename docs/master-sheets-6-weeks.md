@@ -126,7 +126,7 @@ sheets below state *what* to hit each week; that document states *when*, by the 
 | **Temperature** | Ross Handbook (chick level, where the chicks are): **30 °C whole-house / 32 °C at brooder edge at placement**, floor 28–30 °C, RH 60–70%, stabilised ≥24 h before arrival — then step down by behaviour (~28 °C D4–7). Your last batch's "35 °C" was the brooder core; measure at the edge/behaviour zone. Huddled/loud = cold, panting/wall-spreading = hot |
 | **House & space** | Pre-heat 24–48 h before placement. Clean/disinfect (5 steps §7), dry litter. Cardboard ring: **1½ windows Days 1–5 → widen to 2 windows Day 5** (your layout). Expand in steps — never dump chicks in the full house on Day 1 |
 | **Feed — Nutri Starter** | Trays on paper **Day 1–3 → trough feeder at chick height**. Note your Week-1 finding: tray *diameter* was wrong while drinker size was right — use feeders the chick can actually eat from around the edge. Expected cum. intake **0.18 kg/bird** |
-| **Water & drinkers** | Small drinkers at ground/chick height Day 1, **raised daily — your “drinker height increase strategy”**. Lukewarm clean water from arrival; check every drinker by hand |
+| **Water & drinkers** | Ross brooding counts for 500: **5+ feed trays (1/100)**, paper ≥70% of brooding area, **bell drinkers 8/1,000 = 4 minimum** (or 6 mini-drinkers; nipples 42–50). Small drinkers at ground/chick height Day 1, **raised daily — your “drinker height increase strategy”**. Lukewarm clean water from arrival; check every drinker by hand |
 | **Lighting** | Ross: **23L:1D Days 0–3**, then step the dark block up over 2–3 days to **4 hrs continuous by Day 7** — do not hold Day-1 hours all week (your 28/11/26 lesson). Curtain the rest in an open-sided house. Full clock: `docs/feeding-schedule-timewise.md` §6 |
 | **Health** | Stress Pack in water **Days 1–3**, then clean plain water. Record came-dead/huddled losses honestly — they price the brooding quality |
 | **Checks** | AM+PM behaviour, crops (soft/full = eating), water, feeder/drinker height, litter damp spots, brazier safety. **Sample-weigh Day 7** |
@@ -137,7 +137,7 @@ sheets below state *what* to hit each week; that document states *when*, by the 
 |---|---|
 | **Targets (Day 14)** | Avg **533 g** · cum. mortality **1.5%** |
 | **Temperature** | **~28 °C → ~26 °C by Day 14** (Ross chick-level steps), as behaviour allows. Minimum ventilation from Day 1 — fresh air, no draught at chick level (Ascites prevention, p.14) |
-| **House & space** | Keep widening (toward 3 windows next week). Spread equipment — no crowded corners. Count feeders/drinkers now: space = competition/injury control |
+| **House & space** | Keep widening (toward 3 windows next week). Spread equipment — no crowded corners. **Count equipment against Ross now** (full table: `docs/feeder-drinker-numbers.md`): **11–12 pans working target (7 = absolute min), 5–6 big bells (4 = min)** for 500. Space = competition/injury control |
 | **Feed — Starter** | Trough at chick height, raised daily. Expected cum. **0.60 kg/bird**. Feeders **never empty in the morning** |
 | **Water & drinkers** | Small drinkers raised stepwise to chick height (your “increased height”); add drinkers *before* birds queue |
 | **Lighting** | Build daily darkness up (your chart: 14 hrs by Days 7–10, stated “turn off at”). One clean uninterrupted rest nightly |
@@ -152,7 +152,7 @@ sheets below state *what* to hit each week; that document states *when*, by the 
 | **Temperature** | **~24 °C by Day 21** (Ross chick-level step; your chart held ~30 °C at transition — the clean sheet steps down faster at chick level, behaviour permitting); ventilation up as bird heat/moisture rises |
 | **House & space** | **3 windows** (your 02/12/26 note). No bird short of feeder/drinker access from here on |
 | **Feed — Nutri Grower (from Day 15)** | Change phase **by age**, not by which bag opens. **Hanging feeders at chick height — **count your pans: 45–80 birds/pan (Ross) → 10–12 pans for 500 becomes the working target from here** (birds/pan falls toward 45–50 as they grow). Expected cum. **1.45 kg/bird** (~105–125 g/bird/day at week end) |
-| **Water & drinkers** | **Big drinkers from ~Day 15**, at chick height and rising. Water ≈ 1.8–2× feed weight — drinker trouble becomes feed trouble in a day |
+| **Water & drinkers** | **Big drinkers from ~Day 15**, at chick height and rising (Ross: ≤125 birds/bell brooding, travel ≤2 m to water; 5–6 big bells for 500 as working target). Water ≈ 1.8–2× feed weight — drinker trouble becomes feed trouble in a day |
 | **Lighting** | **18L:6D standing dark block** (Ross after Day 7; sample on 04:30 → off 22:30 — see feeding schedule §6). One stated off-time, held and recorded |
 | **Health** | **Gumboro repeat ~Day 18 · Newcastle ~Day 21** (your programme), Stress Pack around each. Newcastle *booster* only on vet/tech advice (your last batch recorded one at Day 22 — verify, don't auto-repeat) |
 | **Checks — first budget gate** | **Sample-weigh Day 21 + bags reconciliation vs 14.5 × 50 kg curve.** Bags ahead + weight behind = conversion problem: check heat, litter/air, water, feeder space, health — *then* decide feed. This is the Week-3 catch that prevents the Week-6 surprise |

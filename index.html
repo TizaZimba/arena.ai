@@ -225,6 +225,28 @@
       </div>
     </div>
 
+    <div class="card" style="margin-bottom:14px">
+      <h3>Ross feeder &amp; drinker numbers for your flock size</h3>
+      <p class="small muted">Aviagen Ross Pocket Guide allowances (2025 brooding / 2018–20 post-brooding),
+        calculated for your placed number. Ross figures are <strong>minimums</strong> — the working target is
+        Ross + a 20–40% buffer (e.g. 11–12 pans, not the 7-pan minimum). Full table &amp; over-population
+        verdict: <a href="docs/feeder-drinker-numbers.md">docs/feeder-drinker-numbers.md</a></p>
+      <div id="ms-equipment"></div>
+      <div class="add-grid no-print" style="margin-top:12px">
+        <label class="field">Your equipment
+          <select id="ms-eq-kind">
+            <option value="pan">Hanging pan feeders</option>
+            <option value="tube">Tube feeders (38 cm)</option>
+            <option value="trough">Linear troughs (total metres)</option>
+            <option value="bell">Big bell drinkers</option>
+            <option value="nipple">Nipple drinkers (total nipples)</option>
+            <option value="tray">Brooding trays (Day 1–7)</option>
+          </select></label>
+        <label class="field">How many do you have?<input id="ms-eq-have" type="number" min="0" step="0.5" placeholder="e.g. 8"></label>
+      </div>
+      <div id="ms-eq-out" style="margin-top:8px"></div>
+    </div>
+
     <div class="card">
       <h3>Feed budget — expected vs actual, by week</h3>
       <div id="ms-budget"></div>

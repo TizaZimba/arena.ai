@@ -10,6 +10,7 @@ diary + the printed *Gz Farms Broiler Chicken Performance Sheet* for a
 |---|---|
 | `index.html` + `assets/` | The flock tracker web app (Dashboard, Daily Records, Days 1–35 Programme, **Master Sheets · 6 Weeks with live feed budget**, Experience Diary, Ross Standard & Guidance). No build step, no dependencies. |
 | `docs/master-sheets-6-weeks.md` | Printable master clean sheets for the full 6-week programme (brooding → market), Ross-standard targets, feed-budget-by-week for 500 birds, vaccination-day routine, daily checklists and a weekly record strip. |
+| `docs/feeder-drinker-numbers.md` | Ross feeder/drinker allowances calculated for 500 birds (brooding trays/bells/minis/nipples + pan/tube/trough/bell post-brooding), over-population verdict by equipment, and a 2-minute count-your-own worksheet. The Master Sheets tab has a live calculator. |
 | `docs/feeding-schedule-timewise.md` | Ross-aligned (Aviagen Handbook/Pocket Guide + open-sided guide) timewise feeding schedule: placement-day hours, Days 4–7, standing daily clock Days 8–42 with 04:30 anti-fight top-up and once-daily clear-and-refill, lighting clock, phase-change blending and catching withdrawal. |
 | `docs/transcription.md` | Faithful transcription of every handwritten note, the Days 1–28 performance sheet and the medication/temperature programme chart, with hard-to-read items flagged `[?]` and a “things to confirm” list. |
 | `docs/source/500birds-experience.pdf` | The original uploaded PDF (photos of the notebook, performance sheet and pamphlet) for traceability. |
