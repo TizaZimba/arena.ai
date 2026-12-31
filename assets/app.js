@@ -330,6 +330,153 @@
     }).join("");
   }
 
+  /* ---------- master sheets: 6-week programme + feed budget ---------- */
+  var MS_KEY = "gz500-master-v1";
+  var msState = (function () {
+    var def = {
+      placed: 500, bagKg: 50, target: "2998",
+      actualBags: JSON.parse(JSON.stringify(window.ACTUAL_UNITS_SEED || {})),
+      actualWeight: {},
+    };
+    try {
+      var raw = localStorage.getItem(MS_KEY);
+      if (raw) {
+        var p = JSON.parse(raw);
+        def.placed = p.placed || def.placed;
+        def.bagKg = p.bagKg || def.bagKg;
+        def.target = p.target || def.target;
+        if (p.actualBags) def.actualBags = p.actualBags;
+        if (p.actualWeight) def.actualWeight = p.actualWeight;
+      }
+    } catch (e) {}
+    return def;
+  })();
+  function saveMs() { try { localStorage.setItem(MS_KEY, JSON.stringify(msState)); } catch (e) {} }
+
+  function renderMaster() {
+    var budgetEl = document.getElementById("ms-budget");
+    if (!budgetEl) return;
+    var placed = Number(msState.placed) || 500;
+    var bagKg = Number(msState.bagKg) || 50;
+    var rows = "";
+    var latestActual = null;
+    window.FEED_CURVE.forEach(function (fc) {
+      var std = window.ROSS_STANDARD[fc.week - 1];
+      var expKgBird = fc.cumFeedPerBirdKg;
+      var expFlockKg = placed * expKgBird;
+      var expBags = expFlockKg / bagKg;
+      var actual = msState.actualBags[fc.week];
+      var weight = msState.actualWeight[fc.week];
+      var alive = placed * (1 - std.cumulativeMortalityPct / 100);
+      var variance = (actual == null || actual === "") ? null : Number(actual) - expBags;
+      var fcr = null;
+      if (actual != null && actual !== "" && weight) {
+        fcr = (Number(actual) * bagKg) / ((Number(weight) / 1000) * alive);
+      }
+      if (actual != null && actual !== "") latestActual = { week: fc.week, expBags: expBags, actual: Number(actual), variance: variance, expFlockKg: expFlockKg };
+      var flag, cls;
+      var overLim = Math.max(expBags * 0.10, 1.0);   // ignore <1 bag of noise in early weeks
+      var underLim = Math.max(expBags * 0.15, 1.0);
+      if (variance == null) { flag = "— enter bags opened"; cls = ""; }
+      else if (variance > overLim && (!weight || Number(weight) < std.avgWeightG * 0.90)) {
+        flag = "⚠ Overuse risk: bags ahead, weight behind"; cls = "color:#b3261e;font-weight:700";
+      } else if (variance > overLim) {
+        flag = "Over budget — check FCR/weight"; cls = "color:#9a5b00;font-weight:700";
+      } else if (variance < -underLim && (!weight || Number(weight) < std.avgWeightG * 0.95)) {
+        flag = "Behind budget — intake/weight lag?"; cls = "color:#9a5b00;font-weight:700";
+      } else { flag = "On budget"; cls = "color:#2e7d32;font-weight:700"; }
+      rows += "<tr>" +
+        "<td>Week " + fc.week + " (Day " + fc.endDay + ")</td>" +
+        "<td class='num'>" + std.avgWeightG + " g</td>" +
+        "<td class='num'>" + std.cumulativeMortalityPct + "%</td>" +
+        "<td class='num'>" + expKgBird.toFixed(2) + " kg</td>" +
+        "<td class='num'>" + Math.round(expFlockKg).toLocaleString() + " kg</td>" +
+        "<td class='num'><strong>" + expBags.toFixed(1) + "</strong></td>" +
+        '<td><input type="number" min="0" step="0.5" data-ms-bags="' + fc.week + '" value="' + (actual == null ? "" : esc(actual)) + '" placeholder="bags #"></td>' +
+        "<td class='num'>" + (variance == null ? "—" : (variance > 0 ? "+" : "") + variance.toFixed(1)) + "</td>" +
+        '<td><input type="number" min="0" data-ms-weight="' + fc.week + '" value="' + (weight == null ? "" : esc(weight)) + '" placeholder="g (sample)"></td>' +
+        "<td class='num'>" + (fcr == null ? "—" : fcr.toFixed(2)) + "</td>" +
+        '<td style="' + cls + '">' + flag + "</td></tr>";
+    });
+    budgetEl.innerHTML =
+      '<div class="table-scroll" style="box-shadow:none;border:0"><table><thead><tr>' +
+      "<th>Week</th><th class='num'>Ross std weight</th><th class='num'>Std cum. mort.</th><th class='num'>Exp. cum. feed /bird</th>" +
+      "<th class='num'>Exp. cum. feed (flock)</th><th class='num'>Exp. cum. bags</th><th>Actual cum. bags opened</th>" +
+      "<th class='num'>Variance (bags)</th><th>Actual avg weight (sample)</th><th class='num'>Implied FCR ≈</th><th>Flag</th>" +
+      "</tr></thead><tbody>" + rows + "</tbody></table></div>";
+
+    budgetEl.querySelectorAll("[data-ms-bags]").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var w = inp.getAttribute("data-ms-bags");
+        msState.actualBags[w] = inp.value.trim() === "" ? null : Number(inp.value);
+        saveMs(); renderMaster();
+      });
+    });
+    budgetEl.querySelectorAll("[data-ms-weight]").forEach(function (inp) {
+      inp.addEventListener("change", function () {
+        var w = inp.getAttribute("data-ms-weight");
+        msState.actualWeight[w] = inp.value.trim() === "" ? null : Number(inp.value);
+        saveMs(); renderMaster();
+      });
+    });
+
+    var totalBagsTarget = (placed * 4.95 / bagKg);
+    var diag = "";
+    if (latestActual) {
+      var pct = latestActual.expBags ? (latestActual.variance / latestActual.expBags) * 100 : 0;
+      diag += "<li><strong>Latest recorded week (Week " + latestActual.week + "):</strong> actual " +
+        latestActual.actual + " bags vs expected " + latestActual.expBags.toFixed(1) + " bags (" +
+        (latestActual.variance > 0 ? "+" : "") + latestActual.variance.toFixed(1) + " bags, " +
+        (pct > 0 ? "+" : "") + pct.toFixed(0) + "%) at a " + bagKg + " kg bag size.</li>";
+    }
+    diag += "<li><strong>Whole-cycle budget to the Ross Week-6 curve:</strong> " + placed + " placed × 4.95 kg/bird ≈ " +
+      Math.round(placed * 4.95).toLocaleString() + " kg ≈ <strong>" + totalBagsTarget.toFixed(0) + " × " + bagKg +
+      " kg bags</strong>. At a lighter market target (e.g. ~2.3 kg at Day 35) budget ≈ " +
+      (placed * 3.65 / bagKg).toFixed(0) + " bags — selling lighter on time beats feeding to a heavier target the market didn't pay for.</li>";
+    diag += "<li><strong>Bag-size sanity check:</strong> total <em>kilograms</em> don't change when the pack size does — only the bag count does. " +
+      "Halving the bag size doubles the expected bag count. If your recorded “#” units look far below the kg curve, confirm whether “#” means a full " +
+      bagKg + " kg bag before concluding anything about over/under-use.</li>";
+    diag += "<li><strong>When bags run ahead but weight doesn't:</strong> the birds are eating without converting — in your last batch's own notes the suspects are " +
+      "early brooding setback (his Day-10 “brooding mismanagement” note), heat stress + empty morning feeders/fights (13/12/26), feeder/drinker size &amp; height, " +
+      "and phase timing. Weigh a sample weekly and check implied FCR here; if FCR blows out, fix heat/health/feeder access/tech advice — don't just add bags.</li>";
+    document.getElementById("ms-diagnosis").innerHTML =
+      '<div class="notice blue"><h3 style="margin-bottom:4px">Feed-budget diagnosis</h3><ul style="margin:0 0 0 18px;padding:0">' + diag + "</ul></div>";
+
+    document.getElementById("ms-weeks").innerHTML = window.MASTER_WEEKS.map(function (m) {
+      var std = window.ROSS_STANDARD[m.week - 1];
+      var fc = window.FEED_CURVE[m.week - 1];
+      var expBagsWk = (placed * fc.cumFeedPerBirdKg / bagKg).toFixed(1);
+      return '<article class="card"><h3>Week ' + m.week + " · " + esc(m.days) + " — " + esc(m.title) + "</h3>" +
+        '<p class="small muted">End-of-week targets: avg ' + std.avgWeightG + " g · cum. mortality " + std.cumulativeMortalityPct +
+        "% · feed: " + esc(fc.feedPhase) + " · cum. intake " + fc.cumFeedPerBirdKg + " kg/bird (" +
+        esc(fc.dailyIntakeEndG) + ") · expected cum. " + expBagsWk + " × " + bagKg + " kg bags for " + placed + " placed.</p>" +
+        "<table><tbody>" + m.rows.map(function (r) {
+          return "<tr><th style='width:170px'>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
+        }).join("") + "</tbody></table></article>";
+    }).join("");
+  }
+  function bindMasterInputs() {
+    var placed = document.getElementById("ms-placed");
+    var bag = document.getElementById("ms-bagkg");
+    var tgt = document.getElementById("ms-target");
+    if (placed) placed.value = msState.placed;
+    if (bag) bag.value = msState.bagKg;
+    if (tgt) tgt.value = msState.target;
+    function upd() {
+      msState.placed = Number(placed.value) || 500;
+      msState.bagKg = Number(bag.value) || 50;
+      msState.target = tgt.value;
+      saveMs(); renderMaster();
+    }
+    [placed, bag, tgt].forEach(function (el) { if (el) el.addEventListener("change", upd); });
+    var pr = document.getElementById("ms-print");
+    if (pr) pr.addEventListener("click", function () {
+      document.querySelectorAll("section.view").forEach(function (v) { v.classList.add("print-active"); });
+      window.print();
+      document.querySelectorAll("section.view.print-active").forEach(function (v) { v.classList.remove("print-active"); });
+    });
+  }
+
   /* ---------- actions ---------- */
   function toCSV() {
     var head = ["Day", "Date", "Population", "Vaccine", "Qty of Feed", "Stress Pack", "Weight (g)", "Comment"];
@@ -401,13 +548,13 @@
   }
 
   function renderAll() {
-    renderDashboard(); renderRecords(); renderProgramme(); renderStandard();
+    renderDashboard(); renderRecords(); renderProgramme(); renderStandard(); renderMaster();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
     renderHeaderFacts();
     renderDiary();
-    bindTabs(); bindActions();
+    bindTabs(); bindActions(); bindMasterInputs();
     renderAll();
   });
 })();

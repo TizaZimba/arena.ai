@@ -8,7 +8,8 @@ diary + the printed *Gz Farms Broiler Chicken Performance Sheet* for a
 
 | Path | What it is |
 |---|---|
-| `index.html` + `assets/` | The flock tracker web app (Dashboard, Daily Records, Days 1–35 Programme, Experience Diary, Ross Standard & Guidance). No build step, no dependencies. |
+| `index.html` + `assets/` | The flock tracker web app (Dashboard, Daily Records, Days 1–35 Programme, **Master Sheets · 6 Weeks with live feed budget**, Experience Diary, Ross Standard & Guidance). No build step, no dependencies. |
+| `docs/master-sheets-6-weeks.md` | Printable master clean sheets for the full 6-week programme (brooding → market), Ross-standard targets, feed-budget-by-week for 500 birds, vaccination-day routine, daily checklists and a weekly record strip. |
 | `docs/transcription.md` | Faithful transcription of every handwritten note, the Days 1–28 performance sheet and the medication/temperature programme chart, with hard-to-read items flagged `[?]` and a “things to confirm” list. |
 | `docs/source/500birds-experience.pdf` | The original uploaded PDF (photos of the notebook, performance sheet and pamphlet) for traceability. |
 
@@ -34,6 +35,20 @@ use **Export CSV / JSON** on the Dashboard tab for a portable backup.
   35 °C → 21 °C, trays → hanging feeders, small → big drinkers, lighting plan)
 - Ross breed standard (2022 objectives, from the pamphlet): cumulative
   mortality 1.0 % → 3.5 % and 213 g → 2998 g by Week 6
+
+## Master sheets & the feed-overuse question
+
+Each batch *does* carry a bags budget: **expected bags = chicks placed ×
+cumulative feed per bird to target ÷ bag kg**. For 500 placed on the Ross
+curve (213 g → 2998 g, Weeks 1–6), the planning budget is ≈2,475 kg total
+≈ **50 × 50 kg bags** (99 × 25 kg), split 1.8 / 6.0 / 14.5 / 24.5 / 36.5 / 49.5
+cumulative by week. The Master's Sheets tab computes this live for your
+real bag size / placed number / market target and flags “bags ahead +
+weight behind” (overuse/conversion failure) weekly — with implied FCR once
+you enter a sampled weight. Last batch's recorded units (#2/#6/#11/#21 at
+Weeks 1–4) sit *behind* the 50 kg curve to Day 28, suggesting the overuse
+occurred in Weeks 5–6 while chasing weight; confirm your bag kg and final
+Week 5–6 totals to pinpoint it (see `docs/master-sheets-6-weeks.md` §1, §10).
 
 ## Please confirm (see transcription §7)
 

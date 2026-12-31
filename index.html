@@ -35,6 +35,7 @@
     <button data-view="dashboard" class="active">Dashboard</button>
     <button data-view="records">Daily Records</button>
     <button data-view="programme">Programme (Days 1–35)</button>
+    <button data-view="master">Master Sheets · 6 Weeks</button>
     <button data-view="diary">Experience Diary</button>
     <button data-view="standard">Ross Standard &amp; Guidance</button>
   </div>
@@ -189,6 +190,52 @@
       (`[?]` in the transcription) — confirm from the paper chart. ★ days match the sheet: Gumboro 27/11/26 (Day 10 on the
       chart / Day 11 dated 28/11 on the sheet), Newcastle 01/12/26, Gumboro 05/12/26, Newcastle 08/12/26.
       Check the one-day difference between the chart dates and the sheet dates against your originals.</p>
+  </section>
+
+  <!-- ============ MASTER SHEETS ============ -->
+  <section class="view" id="view-master">
+    <h2>Master clean sheets — 6-week programme &amp; feed budget (500 birds)</h2>
+    <p class="lead">One clean programme for the whole cycle, rebuilt from <em>your</em> chart and diary lessons
+      plus the Ross standards in your pamphlet — ready to print and pin in the house.
+      Full printable version: <a href="docs/master-sheets-6-weeks.md">docs/master-sheets-6-weeks.md</a>.
+      The feed budget below answers the “overusage” question live: <strong>expected bags =
+      chicks placed × cumulative feed per bird ÷ bag size</strong>. Set your real bag size, then enter
+      cumulative bags opened at each week end — the variance and implied FCR flag overuse by Week 3, not Week 6.</p>
+
+    <div class="card no-print" style="margin-bottom:14px">
+      <h3>Batch inputs — confirm these for your farm</h3>
+      <div class="add-grid">
+        <label class="field">Chicks placed<input id="ms-placed" type="number" min="1" value="500"></label>
+        <label class="field">Bag size (kg)<input id="ms-bagkg" type="number" min="1" step="0.5" value="50"></label>
+        <label class="field">Your market target
+          <select id="ms-target">
+            <option value="2998">Ross Day-42 std — 2.998 kg</option>
+            <option value="2296">Sell ~Week 5 — 2.296 kg</option>
+            <option value="2200">Lighter market — 2.2 kg</option>
+            <option value="2500">Mid market — 2.5 kg</option>
+          </select></label>
+      </div>
+      <p class="small muted" style="margin:8px 0 0">Default bag = 50 kg. <strong>Confirm the kg on the Nutri bag you buy</strong> —
+        every “expected bags” number scales with it. Planning curve (cumulative feed per chick placed):
+        0.18 / 0.60 / 1.45 / 2.45 / 3.65 / 4.95 kg at Weeks 1–6 on the Ross Objectives basis — confirm
+        against the current Nutri/Ross tech sheet for your exact feed programme.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <button class="btn secondary" id="ms-print" type="button">⎙ Print master sheets</button>
+        <span class="small muted" style="align-self:center">Weeks 1–4 “actual bags” below are pre-filled from your last batch sheet (#2 / #6 / #11 / #21) — overwrite with the new batch as you go.</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Feed budget — expected vs actual, by week</h3>
+      <div id="ms-budget"></div>
+      <div id="ms-diagnosis" style="margin-top:10px"></div>
+      <p class="small muted">How to read it: <strong>Variance bags = actual − expected</strong> (positive = over budget).
+        <strong>Implied FCR (approx)</strong> = actual cumulative feed kg ÷ (your sampled avg weight × birds alive at standard mortality).
+        “Bags ahead + weight behind” = conversion problem (heat, health, early brooding setback, feeder competition, wrong phase timing) —
+        more feed alone rarely fixes it. Enter a sampled avg weight each week (Day 7/14/21…) to activate the flag.</p>
+    </div>
+
+    <div id="ms-weeks" class="grid" style="margin-top:14px"></div>
   </section>
 
   <!-- ============ DIARY ============ -->
