@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gz Farms — 500 Birds Experience | Broiler Flock Tracker</title>
+<meta name="description" content="Digitised broiler flock records for the Gz Farms 500-bird Ross batch: daily performance sheet, medication/temperature programme, experience diary and Ross breed-standard comparison.">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <div class="brand">Gz Farms <small>Farm Fresh. Always — Broiler Performance Sheet, digitised</small></div>
+      <div class="small">Batch <strong>500</strong> · Ross Breeders · Nutri Feeds</div>
+    </div>
+    <h1>500 Birds Experience</h1>
+    <p class="sub">Your handwritten flock diary and performance sheet, turned into a living tracker.
+      Days 1–28 below are transcribed from the paper sheet (18/11/26–15/12/26); keep adding the
+      Week 5–7 counts here instead of on paper. Full faithful transcription:
+      <a href="docs/transcription.md" style="color:#fff;text-decoration:underline">docs/transcription.md</a>
+      · Source photos: <a href="docs/source/500birds-experience.pdf" style="color:#fff;text-decoration:underline">500birds-experience.pdf</a></p>
+    <div class="pills">
+      <span class="pill" id="pill-batch">Batch 500 · Ross Breeders</span>
+      <span class="pill" id="pill-feed">Feed: Nutri Feeds</span>
+      <span class="pill" id="pill-start">Placed: 18/11/2026 (Day 1)</span>
+      <span class="pill" id="pill-pop">Header pop. 540 · “500 birds” · Day 1 count 509</span>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Views">
+  <div class="wrap">
+    <button data-view="dashboard" class="active">Dashboard</button>
+    <button data-view="records">Daily Records</button>
+    <button data-view="programme">Programme (Days 1–35)</button>
+    <button data-view="diary">Experience Diary</button>
+    <button data-view="standard">Ross Standard &amp; Guidance</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ DASHBOARD ============ -->
+  <section class="view active" id="view-dashboard">
+    <h2>Flock at a glance</h2>
+    <p class="lead">Calculated live from the daily counts in <em>Daily Records</em> — edit a count there and
+      everything here (including the charts) updates. Mortality is calculated from the Day 1 count written on
+      your sheet (509 on 18/11/26), because the header (“540”), the batch name (“500”) and the first count
+      disagree — see the note in the transcription.</p>
+
+    <div class="toolbar no-print">
+      <button class="btn secondary" id="btn-csv" type="button">↓ Export CSV</button>
+      <button class="btn secondary" id="btn-json" type="button">↓ Export JSON</button>
+      <button class="btn secondary" id="btn-print" type="button">⎙ Print sheet</button>
+      <span class="spacer"></span>
+      <button class="btn danger" id="btn-reset" type="button">Restore transcribed Days 1–28</button>
+    </div>
+
+    <div class="grid kpis" id="kpis"></div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card">
+        <h3>Population over time</h3>
+        <div id="pop-chart"></div>
+        <p class="small muted">Each dot is a morning count from the sheet. Dashed lines = week ends.
+          Week 4 (top-up, heat, fights in your notes) is where the line drops fastest.</p>
+      </div>
+      <div class="card">
+        <h3>Weekly losses vs Ross standard</h3>
+        <div id="weekly-chart"></div>
+        <p class="small muted">Standard = Ross weekly mortality % applied to the Day 1 count, per the pamphlet
+          breed-standard table. Indicative — your week boundaries are Days 1–7, 8–14, 15–21, 22–28.</p>
+      </div>
+    </div>
+
+    <div class="grid two" style="margin-top:14px">
+      <div class="card">
+        <h3>Week-by-week summary</h3>
+        <div id="weekly-table"></div>
+      </div>
+      <div class="card">
+        <h3>Vaccinations recorded</h3>
+        <div id="vacc-list"></div>
+        <p class="small muted">From the sheet: Gumboro Day 11, Newcastle Day 14, Gumboro Day 18,
+          Newcastle Day 21, Newcastle Booster from Day 22. The programme chart (§5 of the transcription)
+          stars the same days — plan drinking-water vaccination for the cool hours, with water
+          stabiliser/skimmed milk, per the pamphlet (p.19).</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <h3>Suggested next steps for this batch</h3>
+      <div id="next-steps"></div>
+    </div>
+
+    <div class="notice" style="margin-top:14px">
+      <strong>Check the flagged readings:</strong> a few handwritten entries were hard to read (Day 5
+      population/comment, feed #15–#18 on Days 24–26, the lighting “turn off at” times). They are marked
+      <code>[?]</code> in <a href="docs/transcription.md">docs/transcription.md</a> and are editable in
+      Daily Records — correct them against the paper original and everything recalculates.
+    </div>
+  </section>
+
+  <!-- ============ RECORDS ============ -->
+  <section class="view" id="view-records">
+    <h2>Daily records — Gz Farms performance sheet</h2>
+    <p class="lead">Transcribed Days 1–28 (18/11/26–15/12/26). Click any cell and type to correct it — changes
+      save automatically in this browser. “Stress Pack” is the column you crossed out from “Weight” on the
+      paper sheet; the separate <strong>Weight (g)</strong> column is ready for your weekly weigh-ins against
+      the Ross standard (213 g at Week 1 … 2998 g at Week 6). Feed is recorded exactly as written (“#” bag/unit
+      numbers) because no bag weight is stated in the doc — add kg in the comment if you know it.</p>
+
+    <form class="card no-print" id="add-form" style="margin-bottom:14px">
+      <h3>Add a day</h3>
+      <div class="add-grid">
+        <label class="field">Day №<input name="day" type="number" min="1" max="49" required placeholder="29"></label>
+        <label class="field">Date<input name="date" type="date"></label>
+        <label class="field">Population<input name="population" type="number" min="0" placeholder="494"></label>
+        <label class="field">Vaccine<input name="vaccine" type="text" placeholder="Gumboro"></label>
+        <label class="field">Qty of Feed<input name="feed" type="text" placeholder="#21"></label>
+        <label class="field">Stress Pack<input name="stress" type="number" min="0" placeholder="1"></label>
+        <label class="field">Weight (g)<input name="weightG" type="number" min="0" placeholder="2296"></label>
+        <label class="field">Comment<input name="comment" type="text" placeholder="Found dead morning"></label>
+        <button class="btn" type="submit">Add day</button>
+      </div>
+      <p class="small muted">Weeks 5–7 on your sheet are Days 29–44 (16/12/26–31/12/26) — add those here as you count.</p>
+    </form>
+
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>Day</th><th>Date</th><th>Population</th><th>Vaccine</th><th>Qty of Feed</th>
+          <th>Stress Pack</th><th>Weight (g)</th><th>Comment</th><th class="no-print"></th>
+        </tr></thead>
+        <tbody id="records-body"></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">Export CSV/JSON from the Dashboard tab to keep a backup off this browser.
+      Print includes the diary and programme (use ⎙ Print sheet).</p>
+  </section>
+
+  <!-- ============ PROGRAMME ============ -->
+  <section class="view" id="view-programme">
+    <h2>Programme chart — Days 1–35</h2>
+    <p class="lead">Transcribed from your hand-drawn “[500 BIRDS]” chart: medication in water, feed phase,
+      temperature, feeder and drinker by age, and lighting hours. ★ = vaccination day.
+      The row for the latest recorded day is highlighted.</p>
+
+    <div class="grid two">
+      <div class="card">
+        <h3>Brooding space — how the pen opened up</h3>
+        <div class="space-diagram">
+          <div class="space-stage"><strong>1½ windows</strong>
+            <div class="bar"><div class="fill" style="width:38%"></div></div>
+            <div class="when">Days 1–5 · 500 birds, curtained pen, trays + small drinkers at ground height</div></div>
+          <div class="space-stage"><strong>2 windows</strong>
+            <div class="bar"><div class="fill" style="width:50%"></div></div>
+            <div class="when">Day 5 → end of Week 1 · trough feeders, drinker height increased (Week 1 strategy)</div></div>
+          <div class="space-stage"><strong>3 windows</strong>
+            <div class="bar"><div class="fill" style="width:75%"></div></div>
+            <div class="when">Week 3 (noted 02/12/26) · hanging feeders + big drinkers from ~Day 15</div></div>
+          <div class="space-stage"><strong>All space occupied</strong>
+            <div class="bar"><div class="fill" style="width:100%"></div></div>
+            <div class="when">Week 4 (noted 10/12/26) · whole house in use</div></div>
+        </div>
+        <p class="small muted">Schematic redrawn from your Week 1 sketches — not to scale.</p>
+      </div>
+      <div class="card">
+        <h3>How to read the chart</h3>
+        <ul>
+          <li><strong>Medication</strong> is what went in the water that day: Stress Pack around vaccination days, plain Water on rest days, “Boosting” written down the column from Day 22.</li>
+          <li><strong>Temperature</strong> steps down: Starter 35 °C → 32 °C (Day 13/14) → 30 °C (Day 15, grower transition) → 21 °C room temp for the Finisher.</li>
+          <li><strong>Feeders/drinkers</strong> stay “at chick height” and rise with the birds: trays → trough → hanging feeders; small drinkers (height increased in Week 1) → big drinkers from ~Day 15.</li>
+          <li><strong>Lighting</strong> is your left-margin plan: 23 hrs at first, then shorter days with stated “turn off” times (22:00, midnight, 02:00) growing back to 20 hrs by Day 29.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="table-scroll" style="margin-top:14px">
+      <table>
+        <thead><tr><th>Age</th><th>Date</th><th>Medication</th><th>Feed phase</th><th>Temp °C</th>
+          <th>Feeder</th><th>Drinker</th><th>Lighting</th><th>Vaccine (sheet)</th></tr></thead>
+        <tbody id="programme-body"></tbody>
+      </table>
+    </div>
+    <p class="small muted" style="margin-top:10px">The “turn off at …” time for Days 11–13 is overwritten in the photo
+      (`[?]` in the transcription) — confirm from the paper chart. ★ days match the sheet: Gumboro 27/11/26 (Day 10 on the
+      chart / Day 11 dated 28/11 on the sheet), Newcastle 01/12/26, Gumboro 05/12/26, Newcastle 08/12/26.
+      Check the one-day difference between the chart dates and the sheet dates against your originals.</p>
+  </section>
+
+  <!-- ============ DIARY ============ -->
+  <section class="view" id="view-diary">
+    <h2>Experience diary — your dated notes</h2>
+    <p class="lead">The lessons written in the notebook, in date order. These are the “why” behind the numbers
+      in Daily Records — e.g. the brazier fire (25/11/26) behind Days 9–13, and the heat-stress/feeding
+      notes (13/12/26) behind the Week 4 losses.</p>
+    <div class="timeline" id="diary-list"></div>
+  </section>
+
+  <!-- ============ STANDARD & GUIDANCE ============ -->
+  <section class="view" id="view-standard">
+    <h2>Ross breed standard &amp; pamphlet guidance</h2>
+    <p class="lead">From the Ross/Nutri pamphlet photographed in your doc (“Brooding Hints” / “Broiler
+      Management Guidelines”, Ross Breeders Zambia × Nutri Feeds). The table on the pamphlet’s back page
+      says the breed objectives (Ross 2022) <em>can</em> be achieved in open-sided houses under good
+      management — and reminds you to weigh birds weekly.</p>
+
+    <div class="card" id="ross-table"></div>
+    <p class="small muted" style="margin-top:8px">“This flock” columns are taken from your latest transcribed counts
+      (Day 1 = 509). Add weekly weights in Daily Records to compare growth (213 / 533 / 1012 / 1616 / 2296 / 2998 g).</p>
+
+    <div id="guidance-list" class="grid" style="margin-top:14px"></div>
+
+    <div class="notice blue" style="margin-top:14px">
+      <strong>Pamphlet contacts (as printed, transcribed in docs/transcription.md §6a):</strong>
+      Ross Breeders Zambia Day Old Chicks 0966 321310 · rbzsales@rossafrica.com ·
+      Technical Service 0966792150 · rbzvet@rossafrica.com ·
+      NUTRI Feeds Zambia 0966627765 · zm_nutri.feedmill@rossafrica.com ·
+      Supreme Chickens 0969027911 · supreme@rossafrica.com.
+      <br>Guidance above is a summary of those pamphlet pages for record-keeping — for flock health decisions, follow your vet/technical service.
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Gz Farms — 500 Birds Experience.</strong> Digitised from “500birds experience - Google Docs.pdf”
+      (handwritten diary + Gz Farms performance sheet + Ross/Nutri pamphlet photos).
+      Faithful transcription with flagged uncertainties: <a href="docs/transcription.md">docs/transcription.md</a>.
+      Edits you make in Daily Records are stored only in this browser — use Export CSV/JSON to back them up.</p>
+  </div>
+</footer>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
