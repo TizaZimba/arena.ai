@@ -442,6 +442,16 @@
     document.getElementById("ms-diagnosis").innerHTML =
       '<div class="notice blue"><h3 style="margin-bottom:4px">Feed-budget diagnosis</h3><ul style="margin:0 0 0 18px;padding:0">' + diag + "</ul></div>";
 
+    var ttEl = document.getElementById("ms-timetable");
+    if (ttEl && window.FEEDING_TIMETABLE) {
+      ttEl.innerHTML = window.FEEDING_TIMETABLE.map(function (band) {
+        return "<h4 style='margin:12px 0 4px'>" + esc(band.band) + "</h4>" +
+          "<table><tbody>" + band.rows.map(function (r) {
+            return "<tr><th style='width:190px'>" + esc(r[0]) + "</th><td>" + esc(r[1]) + "</td></tr>";
+          }).join("") + "</tbody></table>";
+      }).join("");
+    }
+
     document.getElementById("ms-weeks").innerHTML = window.MASTER_WEEKS.map(function (m) {
       var std = window.ROSS_STANDARD[m.week - 1];
       var fc = window.FEED_CURVE[m.week - 1];
